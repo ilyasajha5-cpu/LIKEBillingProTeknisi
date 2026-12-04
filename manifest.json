@@ -1,0 +1,19 @@
+{
+  "name": "LIKE Billing PRO - Sistem Manajemen Tagihan",
+  "short_name": "LIKE Billing",
+  "description": "Aplikasi Manajemen Tagihan Pelanggan Offline untuk Teknisi & Admin",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%230f172a'/%3E%3Cstop offset='50%25' stop-color='%231d4ed8'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23g)'/%3E%3Crect x='148' y='88' width='216' height='236' rx='30' fill='%23ffffff'/%3E%3Cline x1='196' y1='164' x2='316' y2='164' stroke='%231d4ed8' stroke-width='18' stroke-linecap='round'/%3E%3Cline x1='196' y1='220' x2='316' y2='220' stroke='%231d4ed8' stroke-width='18' stroke-linecap='round'/%3E%3Ccircle cx='338' cy='282' r='68' fill='%2310b981'/%3E%3Cpath d='M308 284 L330 306 L368 260' fill='none' stroke='%23ffffff' stroke-width='18' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ctext x='256' y='430' font-family='Arial, sans-serif' font-weight='900' font-size='74' fill='%23ffffff' text-anchor='middle'%3ELIKE PRO%3C/text%3E%3C/svg%3E",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

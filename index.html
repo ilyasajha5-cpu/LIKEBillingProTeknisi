@@ -12,7 +12,7 @@
     <meta name="mobile-web-app-capable" content="yes">
     <link id="pwa-favicon" rel="icon" type="image/png">
     <link id="pwa-apple-icon" rel="apple-touch-icon">
-    <link id="pwa-manifest" rel="manifest">
+    <link id="pwa-manifest" rel="manifest" href="./manifest.json">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- SheetJS (XLSX) untuk Export dan Import Excel Offline/Client-Side -->
@@ -148,7 +148,7 @@
         <div class="bg-white rounded-3xl shadow-2xl max-w-sm w-full p-6 fade-in text-center">
             <img id="ios-modal-icon" alt="LIKE Billing PRO Icon" class="w-16 h-16 rounded-2xl mx-auto shadow-lg mb-3">
             <h3 class="text-lg font-bold text-slate-800">Instal di iPhone / iPad</h3>
-            <p class="text-xs text-slate-500 mt-1">Tambahkan shortcut aplikasi beserta ikonnya ke Layar Utama iOS Anda:</p>
+            <p class="text-xs text-slate-500 mt-1">Tambahkan shortcut aplikasi beserta ikonnya ke Layar Utama iOS Anda (Wajib pakai browser <strong>Safari</strong>):</p>
             <div class="mt-4 space-y-3 text-left bg-slate-50 p-4 rounded-2xl border border-slate-200 text-xs text-slate-700">
                 <div class="flex items-center gap-3">
                     <span class="w-6 h-6 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center shrink-0">1</span>
@@ -1453,54 +1453,13 @@
             if (iosIcon) iosIcon.src = icon192;
             if (androidIcon) androidIcon.src = icon192;
 
-            // Buat Web App Manifest dinamis berbasis Data URI agar langsung terbaca saat page load
-            const startUrl = window.location.href.split('#')[0];
-            const manifestObj = {
-                name: 'LIKE Billing PRO - Manajemen Tagihan',
-                short_name: 'LIKE Billing',
-                description: 'Aplikasi Tagihan Pelanggan Offline untuk Teknisi & Admin',
-                start_url: startUrl,
-                scope: startUrl.substring(0, startUrl.lastIndexOf('/') + 1),
-                display: 'standalone',
-                background_color: '#0f172a',
-                theme_color: '#0f172a',
-                orientation: 'any',
-                icons: [
-                    { src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
-                    { src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
-                ]
-            };
+            // Menggunakan file manifest.json fisik di root folder
 
-            const manifestDataUrl = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifestObj));
-            const manifestLink = document.getElementById('pwa-manifest');
-            if (manifestLink) manifestLink.href = manifestDataUrl;
-
-            // Daftarkan Service Worker inline untuk dukungan cache offline
+            // Daftarkan Service Worker fisik nyata (./sw.js) untuk Android, iOS & Windows
             if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
-                const swCode = `
-                    const CACHE_NAME = 'like-billing-pro-v2';
-                    self.addEventListener('install', (e) => {
-                        self.skipWaiting();
-                    });
-                    self.addEventListener('activate', (e) => {
-                        e.waitUntil(clients.claim());
-                    });
-                    self.addEventListener('fetch', (e) => {
-                        if (e.request.method !== 'GET') return;
-                        e.respondWith(
-                            fetch(e.request).then((res) => {
-                                const resClone = res.clone();
-                                caches.open(CACHE_NAME).then((cache) => cache.put(e.request, resClone)).catch(() => {});
-                                return res;
-                            }).catch(() => caches.match(e.request))
-                        );
-                    });
-                `;
-                try {
-                    const swBlob = new Blob([swCode], { type: 'application/javascript' });
-                    const swUrl = URL.createObjectURL(swBlob);
-                    navigator.serviceWorker.register(swUrl).catch(() => {});
-                } catch (e) {}
+                navigator.serviceWorker.register('./sw.js', { scope: './' })
+                    .then((reg) => console.log('Service Worker Offline aktif:', reg.scope))
+                    .catch((err) => console.warn('Gagal daftar SW:', err));
             }
 
             const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
